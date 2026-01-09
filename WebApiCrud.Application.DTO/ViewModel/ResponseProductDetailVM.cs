@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace WebApiCrud.Application.DTO.ViewModel
+﻿namespace WebApiCrud.Application.DTO.ViewModel
 {
     public class ResponseProductDetailVM
     {

@@ -14,6 +14,18 @@ namespace WebApiCrud.Persistence.Repository
             _context = context;
         }
 
+        public async Task<T?> GetByIdAsync(int id)
+        {
+            using var conn = _context.CreateConnection();
+
+            return await conn.QueryFirstOrDefaultAsync<T>(
+                "[CRU].[sp_Product_GetById]",
+                new { Id = id },
+                commandType: CommandType.StoredProcedure
+            );
+        }
+
+
         public async Task<(IEnumerable<T>, int)> GetAllAsync(int page, int pageSize)
         {
             using var conn = _context.CreateConnection();
@@ -28,17 +40,6 @@ namespace WebApiCrud.Persistence.Repository
             var total = await multi.ReadFirstAsync<int>();
 
             return (data, total);
-        }
-
-        public async Task<T?> GetByIdAsync(int id)
-        {
-            using var conn = _context.CreateConnection();
-
-            return await conn.QueryFirstOrDefaultAsync<T>(
-                "[CRU].[sp_Product_GetById]",
-                new { Id = id },
-                commandType: CommandType.StoredProcedure
-            );
         }
     }
 }

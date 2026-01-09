@@ -26,7 +26,6 @@ namespace WebApiCrud.Controllers.Products
             return Ok(result);
         }
 
-
         // GET api/product/5
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
@@ -48,7 +47,6 @@ namespace WebApiCrud.Controllers.Products
             );
         }
 
-
         // PUT api/product/5
         [HttpPut("{id:int}")]
         public async Task<IActionResult> Update(int id, UpdateProductDTO dto)
@@ -56,8 +54,6 @@ namespace WebApiCrud.Controllers.Products
             var updated = await _appService.UpdateAsync(id, dto);
             return Ok(updated);
         }
-
-
 
         // DELETE api/product/5
         [HttpDelete("{id:int}")]

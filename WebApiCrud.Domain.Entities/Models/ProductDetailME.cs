@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using WebApiCrud.Domain.Entities.Primitives;
+﻿using WebApiCrud.Domain.Entities.Primitives;
 
 namespace WebApiCrud.Domain.Entities.Models
 {

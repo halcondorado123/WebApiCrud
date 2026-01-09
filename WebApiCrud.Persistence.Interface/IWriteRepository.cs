@@ -1,6 +1,4 @@
-﻿using System.Threading.Tasks;
-
-namespace WebApiCrud.Persistence.Interface
+﻿namespace WebApiCrud.Persistence.Interface
 {
     public interface IWriteRepository<T> where T : class
     {

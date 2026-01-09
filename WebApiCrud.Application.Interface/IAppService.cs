@@ -1,5 +1,4 @@
-﻿using System.Threading.Tasks;
-using WebApiCrud.Domain.Entities.Pagination;
+﻿using WebApiCrud.Domain.Entities.Pagination;
 
 namespace WebApiCrud.Application.Interface
 {

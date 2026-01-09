@@ -15,7 +15,6 @@ namespace WebApiCrud.Persistence.Repository
             _context = context;
         }
 
-        // ADD
         public async Task<T> AddAsync(T entity)
         {
             using var conn = _context.CreateConnection();
@@ -43,7 +42,6 @@ namespace WebApiCrud.Persistence.Repository
             throw new NotImplementedException($"AddAsync no implementado para {typeof(T).Name}");
         }
 
-        // UPDATE
         public async Task<T> UpdateAsync(T entity)
         {
             using var conn = _context.CreateConnection();
@@ -75,7 +73,6 @@ namespace WebApiCrud.Persistence.Repository
             throw new NotImplementedException($"UpdateAsync no implementado para {typeof(T).Name}");
         }
 
-        // DELETE
         public async Task<bool> DeleteAsync(int id)
         {
             using var conn = _context.CreateConnection();
@@ -86,36 +83,7 @@ namespace WebApiCrud.Persistence.Repository
                 commandType: CommandType.StoredProcedure
             );
 
-            return affected > 0; // si no eliminó nada, AppService lanzará KeyNotFoundException
+            return affected > 0; 
         }
-
-        // GET by Id
-        public async Task<T?> GetByIdAsync(int id)
-        {
-            using var conn = _context.CreateConnection();
-
-            return await conn.QueryFirstOrDefaultAsync<T>(
-                "[CRU].[sp_Product_GetById]",
-                new { Id = id },
-                commandType: CommandType.StoredProcedure
-            );
-        }
-
-        // GET all
-        public async Task<(IEnumerable<T>, int)> GetAllAsync(int page, int pageSize)
-        {
-            using var conn = _context.CreateConnection();
-
-            using var multi = await conn.QueryMultipleAsync(
-                "[CRU].[sp_Product_GetAll]",
-                new { Page = page, PageSize = pageSize },
-                commandType: CommandType.StoredProcedure
-            );
-
-            var data = await multi.ReadAsync<T>();
-            var total = await multi.ReadFirstAsync<int>();
-
-            return (data, total);
-        }
-}
+    }
 }
