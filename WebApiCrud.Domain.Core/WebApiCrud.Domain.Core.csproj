@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Class1.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WebApiCrud.Domain.Interface\WebApiCrud.Domain.Interface.csproj" />
+    <ProjectReference Include="..\WebApiCrud.Persistence.Interface\WebApiCrud.Persistence.Interface.csproj" />
+  </ItemGroup>
+
+</Project>
